@@ -52,11 +52,13 @@ if (!gallerySection) {
         travel: 'Travel & Places'
     };
     const photoMarkup = galleryPhotos.map(([album, filename], index) => {
-        const caption = filename
-            .replace(/\.jpeg$/i, '')
-            .split('-')
-            .map(word => word.charAt(0).toUpperCase() + word.slice(1))
-            .join(' ');
+        const caption = filename === 'white-marble-temple.jpeg'
+            ? 'BAPS Shri Swaminarayan Mandir'
+            : filename
+                .replace(/\.jpeg$/i, '')
+                .split('-')
+                .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+                .join(' ');
         const path = `images/gallery/${album}/${filename}`;
         return `<button class="frame" type="button" data-album="${album}" data-full="${path}" aria-label="Enlarge ${caption}">
             <img src="${path}" alt="${caption}" loading="lazy" decoding="async"${index < 4 ? ' fetchpriority="low"' : ''}>
