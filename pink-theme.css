@@ -22,24 +22,11 @@ body { background: var(--bg-primary); }
 .navbar { background: rgb(255 240 245 / 96%); border-bottom: 1px solid #efc5d5; }
 .brand-mark { border-radius: 45% 55% 52% 48%; }
 .brand-name { color: #7f2049; }
-.hero {
-  background: radial-gradient(ellipse at 10% 15%, #fff9fc 0, transparent 48%), #fbe2ec;
-}
-.hero-pattern {
-  background-image: radial-gradient(circle, #c976981f 1px, transparent 1px);
-  background-size: 22px 22px;
-}
-.hero-navy-block {
-  background: linear-gradient(145deg, #f2b3cd, #e69abb);
-  clip-path: ellipse(86% 85% at 100% 35%);
-}
+.hero { background: radial-gradient(ellipse at 10% 15%, #fff9fc 0, transparent 48%), #fbe2ec; }
+.hero-pattern { background-image: radial-gradient(circle, #c976981f 1px, transparent 1px); background-size: 22px 22px; }
+.hero-navy-block { background: linear-gradient(145deg, #f2b3cd, #e69abb); clip-path: ellipse(86% 85% at 100% 35%); }
 .navy-curved-accent { background: #f9d4e3; }
-.hero-card {
-  background: #fff8fb;
-  border: 1px solid #edc5d5;
-  border-radius: 2rem 2rem 5rem 2rem;
-  box-shadow: 0 20px 60px #7e35531a;
-}
+.hero-card { background: #fff8fb; border: 1px solid #edc5d5; border-radius: 2rem 2rem 5rem 2rem; box-shadow: 0 20px 60px #7e35531a; }
 .hero-title { color: #71304f; }
 .hero-photo { border-color: #fff6fa; box-shadow: 0 18px 55px #8b3e6329; }
 .photo-frame { background: linear-gradient(135deg, #c95a8d, #f9e5ef); opacity: .55; }
@@ -60,14 +47,35 @@ body { background: var(--bg-primary); }
 input:focus, textarea:focus, select:focus { border-color: #a52d60; outline-color: #a52d60; }
 a:focus-visible, button:focus-visible { outline: 3px solid #8b2854; outline-offset: 4px; }
 ::selection { color: #482737; background: #efb1cb; }
+
+/* Gallery layout complements the existing rose theme and shared gallery classes. */
+.gallery-filters { display: flex; justify-content: center; flex-wrap: wrap; gap: .65rem; margin: -1.5rem 0 2rem; }
+.gallery-filter { padding: .55rem 1.15rem; border: 1px solid #d793b1; border-radius: 999px; background: #fff7fb; font: inherit; cursor: pointer; transition: background .2s ease, color .2s ease, transform .2s ease; }
+.gallery-filter:hover { transform: translateY(-2px); }
+.gallery-filter.is-active { color: #fff; background: var(--gradient-primary); border-color: transparent; }
+.gallery-wall { columns: 4 220px; column-gap: 1.1rem; }
+.gallery-wall .frame { display: inline-flex; flex-direction: column; width: 100%; margin: 0 0 1.1rem; padding: .55rem; border: 0; border-radius: 1rem; break-inside: avoid; text-align: left; cursor: zoom-in; transition: transform .25s ease, box-shadow .25s ease; }
+.gallery-wall .frame:hover { transform: translateY(-4px); box-shadow: 0 16px 30px #7a365333; }
+.gallery-wall .frame img { display: block; width: 100%; height: auto; min-height: 130px; border-radius: .65rem; object-fit: cover; background: #fce4ee; }
+.gallery-wall .frame span { display: block; padding: .55rem .35rem .15rem; font-size: .95rem; }
+.gallery-wall .frame.is-hidden { display: none; }
+.lightbox[hidden] { display: none; }
+.lightbox { position: fixed; inset: 0; z-index: 2000; display: grid; place-items: center; padding: 3rem 1.25rem 1.25rem; background: rgb(48 20 35 / 92%); }
+.lightbox figure { width: min(100%, 1100px); max-height: 100%; margin: 0; text-align: center; }
+.lightbox img { max-width: 100%; max-height: calc(100dvh - 8rem); width: auto; height: auto; object-fit: contain; border-radius: .75rem; box-shadow: 0 18px 60px #0006; }
+.lightbox figcaption { margin-top: .75rem; color: #fff7fb; font-size: 1.05rem; }
+.lightbox-close { position: absolute; top: .75rem; right: 1rem; width: 2.75rem; height: 2.75rem; border: 1px solid #ffffff80; border-radius: 50%; color: white; background: #ffffff20; font-size: 1.8rem; line-height: 1; cursor: pointer; }
 @media (max-width: 768px) {
   .nav-menu { background: #fff0f5; max-height: calc(100dvh - 70px); overflow-y: auto; }
   .hero-navy-block { clip-path: ellipse(100% 65% at 50% 0); }
   .hero-card { border-radius: 1.5rem; }
+  .gallery-wall { columns: 2 150px; column-gap: .7rem; }
+  .gallery-wall .frame { margin-bottom: .7rem; padding: .4rem; }
+  .gallery-filters { margin-top: -1.25rem; }
 }
+@media (max-width: 380px) { .gallery-wall { columns: 1; } }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
-
 @media print { body { background: white; color: black; } }
